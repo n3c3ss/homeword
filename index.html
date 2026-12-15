@@ -45,39 +45,53 @@
                 transform: rotate(360deg);
             }
         }
+
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+        }
+
+        h1 {
+            font-family: Arial, sans-serif;
+            font-size: 28px;
+            color: black;
+            text-align: center;
+        }
+
     </style>
 </head>
 
+
 <body>
 
-    <!-- Круг с изображением -->
-    <div class="circle" id="circle">
-        <img src="images/nizhniy.jpg" alt="Нижний Новгород">
+    <div class="container">
+
+        <h1>Hello world from Nizhniy Novgorod</h1>
+
+        <div class="circle" id="circle">
+            <img src="images/nizhniy.jpg" alt="Nizhniy Novgorod">
+        </div>
+
     </div>
 
-    <!-- Музыкальный файл -->
     <audio id="music" src="audio/jingle_bells.ogg"></audio>
 
     <script>
-        // Получаем круг и музыкальный файл
         const circle = document.getElementById("circle");
         const music = document.getElementById("music");
 
-        // Обрабатываем нажатие на круг
         circle.addEventListener("click", function() {
-
-            // Если музыка остановлена — запускаем
             if (music.paused) {
                 music.play();
-            }
-
-            // Если музыка играет — ставим на паузу
-            else {
+            } else {
                 music.pause();
             }
-
         });
     </script>
 
 </body>
+
 </html>
