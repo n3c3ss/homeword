@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вращающийся круг</title>
+
+    <style>
+        /* Настройки страницы */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+
+        /* Вращающийся круг */
+        .circle {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            animation: rotate 8s linear infinite;
+        }
+
+        /* Картинка внутри круга */
+        .circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Анимация вращения */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Круг с изображением -->
+    <div class="circle" id="circle">
+        <img src="images/nizhniy.jpg" alt="Нижний Новгород">
+    </div>
+
+    <!-- Музыкальный файл -->
+    <audio id="music" src="audio/jingle_bells.ogg"></audio>
+
+    <script>
+        // Получаем круг и музыкальный файл
+        const circle = document.getElementById("circle");
+        const music = document.getElementById("music");
+
+        // Обрабатываем нажатие на круг
+        circle.addEventListener("click", function() {
+
+            // Если музыка остановлена — запускаем
+            if (music.paused) {
+                music.play();
+            }
+
+            // Если музыка играет — ставим на паузу
+            else {
+                music.pause();
+            }
+
+        });
+    </script>
+
+</body>
+</html>
